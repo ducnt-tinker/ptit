@@ -1,0 +1,14 @@
+#include <fstream>
+#include <string>
+
+int main() {
+    std::ifstream fin("PTIT.in");
+    std::ofstream fout("PTIT.out");
+    std::string line;
+    while (std::getline(fin, line)) {
+        fout << line << std::endl;
+    }
+    fin.close();
+    fout.close();
+    return 0;
+}

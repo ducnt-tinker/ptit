@@ -1,0 +1,52 @@
+#include <iostream>
+#include <vector>
+#include <algorithm>
+#include <set>
+using namespace std;
+
+struct SinhVien {
+    string ma, ten, lop, email;
+};
+
+bool isValidMa(const string& ma) {
+    return ma.length() <= 15 && ma.find(' ') == string::npos;
+}
+
+bool isValidTen(const string& ten) {
+    return ten.length() <= 100;
+}
+
+bool isValidLop(const string& lop) {
+    return lop.length() <= 15 && lop.find(' ') == string::npos;
+}
+
+bool isValidEmail(const string& email) {
+    return email.length() <= 15 && email.find(' ') == string::npos;
+}
+
+int main() {
+    int n;
+    cin >> n;
+    cin.ignore();
+    vector<SinhVien> ds;
+    set<string> maSet;
+    for (int i = 0; i < n; ++i) {
+        SinhVien sv;
+        getline(cin, sv.ma);
+        getline(cin, sv.ten);
+        getline(cin, sv.lop);
+        getline(cin, sv.email);
+        if (!isValidMa(sv.ma) || !isValidTen(sv.ten) || !isValidLop(sv.lop) || !isValidEmail(sv.email)) continue;
+        if (maSet.count(sv.ma)) continue;
+        maSet.insert(sv.ma);
+        ds.push_back(sv);
+    }
+    sort(ds.begin(), ds.end(), [](const SinhVien& a, const SinhVien& b) {
+        if (a.lop != b.lop) return a.lop < b.lop;
+        return a.ma < b.ma;
+    });
+    for (const auto& sv : ds) {
+        cout << sv.ma << " " << sv.ten << " " << sv.lop << " " << sv.email << endl;
+    }
+    return 0;
+}

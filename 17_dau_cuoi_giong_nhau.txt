@@ -1,0 +1,30 @@
+#include <iostream>
+#include <string>
+#include <vector>
+using namespace std;
+
+int countSubstrings(const string& s) {
+    vector<int> freq(26, 0);
+    for (char c : s) {
+        freq[c - 'a']++;
+    }
+    int result = 0;
+    for (int cnt : freq) {
+        if (cnt > 0) {
+            result += cnt; // single character substrings
+            result += cnt * (cnt - 1) / 2; // substrings of length > 1
+        }
+    }
+    return result;
+}
+
+int main() {
+    int T;
+    cin >> T;
+    while (T--) {
+        string s;
+        cin >> s;
+        cout << countSubstrings(s) << endl;
+    }
+    return 0;
+}

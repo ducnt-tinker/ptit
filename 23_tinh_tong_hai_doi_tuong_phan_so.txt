@@ -1,0 +1,52 @@
+#include <iostream>
+using namespace std;
+
+// Function to calculate GCD
+int gcd(int a, int b) {
+    while (b != 0) {
+        int t = b;
+        b = a % b;
+        a = t;
+    }
+    return a;
+}
+
+class PhanSo {
+public:
+    long long tu, mau;
+
+    // Constructor
+    PhanSo(long long tu = 0, long long mau = 1) : tu(tu), mau(mau) {}
+
+    // Input method
+    void nhap() {
+        cin >> tu >> mau;
+    }
+
+    // Add two fractions
+    PhanSo operator+(const PhanSo& other) {
+        long long new_tu = tu * other.mau + mau * other.tu;
+        long long new_mau = mau * other.mau;
+        return PhanSo(new_tu, new_mau).rutgon();
+    }
+
+    // Simplify the fraction
+    PhanSo rutgon() {
+        long long g = gcd(abs(tu), abs(mau));
+        return PhanSo(tu / g, mau / g);
+    }
+
+    // Output method
+    void in() {
+        cout << tu << "/" << mau << endl;
+    }
+};
+
+int main() {
+    PhanSo p, q;
+    p.nhap();
+    q.nhap();
+    PhanSo tong = p + q;
+    tong.in();
+    return 0;
+}

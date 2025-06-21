@@ -1,0 +1,17 @@
+#include <iostream>
+#include <fstream>
+#include <map>
+using namespace std;
+
+int main() {
+    ifstream fin("DATA.in");
+    map<int, int> freq;
+    int x;
+    while (fin >> x) {
+        freq[x]++;
+    }
+    for (auto it : freq) {
+        cout << it.first << " " << it.second << endl;
+    }
+    return 0;
+}

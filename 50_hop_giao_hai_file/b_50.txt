@@ -1,0 +1,43 @@
+#include <iostream>
+#include <fstream>
+#include <set>
+#include <sstream>
+#include <vector>
+#include <algorithm>
+using namespace std;
+
+void read_words(const string& filename, set<string>& words) {
+    ifstream fin(filename);
+    string line, word;
+    while (getline(fin, line)) {
+        stringstream ss(line);
+        while (ss >> word) {
+            words.insert(word);
+        }
+    }
+    fin.close();
+}
+
+int main() {
+    set<string> s1, s2;
+    read_words("DATA1.in", s1);
+    read_words("DATA2.in", s2);
+
+    vector<string> union_set;
+    set_union(s1.begin(), s1.end(), s2.begin(), s2.end(), back_inserter(union_set));
+    for (size_t i = 0; i < union_set.size(); ++i) {
+        if (i) cout << " ";
+        cout << union_set[i];
+    }
+    cout << endl;
+
+    vector<string> inter_set;
+    set_intersection(s1.begin(), s1.end(), s2.begin(), s2.end(), back_inserter(inter_set));
+    for (size_t i = 0; i < inter_set.size(); ++i) {
+        if (i) cout << " ";
+        cout << inter_set[i];
+    }
+    cout << endl;
+
+    return 0;
+}

@@ -1,0 +1,34 @@
+#include <iostream>
+#include <vector>
+#include <set>
+#include <algorithm>
+using namespace std;
+
+int main() {
+    int T;
+    cin >> T;
+    while (T--) {
+        int n, m;
+        cin >> n >> m;
+        vector<int> A(n), B(m);
+        for (int i = 0; i < n; ++i) cin >> A[i];
+        for (int i = 0; i < m; ++i) cin >> B[i];
+
+        // Union
+        set<int> union_set;
+        for (int x : A) union_set.insert(x);
+        for (int x : B) union_set.insert(x);
+        for (int x : union_set) cout << x << " ";
+        cout << endl;
+
+        // Intersection
+        set<int> setA(A.begin(), A.end());
+        set<int> intersection_set;
+        for (int x : B) {
+            if (setA.count(x)) intersection_set.insert(x);
+        }
+        for (int x : intersection_set) cout << x << " ";
+        cout << endl;
+    }
+    return 0;
+}

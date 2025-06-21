@@ -1,0 +1,22 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+int remove100(string s) {
+    size_t pos;
+    while ((pos = s.find("100")) != string::npos) {
+        s.erase(pos, 3);
+    }
+    return s.length();
+}
+
+int main() {
+    int T;
+    cin >> T;
+    while (T--) {
+        string S;
+        cin >> S;
+        cout << remove100(S) << endl;
+    }
+    return 0;
+}

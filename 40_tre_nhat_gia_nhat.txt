@@ -1,0 +1,57 @@
+#include <iostream>
+#include <string>
+#include <vector>
+#include <sstream>
+using namespace std;
+
+struct Person {
+    string name;
+    int day, month, year;
+};
+
+bool isLeap(int year) {
+    return (year % 4 == 0 && year % 100 != 0) || (year % 400 == 0);
+}
+
+bool isValidDate(int d, int m, int y) {
+    if (y < 1 || m < 1 || m > 12 || d < 1) return false;
+    int daysInMonth[] = {0,31,28,31,30,31,30,31,31,30,31,30,31};
+    if (isLeap(y)) daysInMonth[2] = 29;
+    if (d > daysInMonth[m]) return false;
+    return true;
+}
+
+int main() {
+    int N;
+    cin >> N;
+    vector<Person> people(N);
+    for (int i = 0; i < N; ++i) {
+        string s;
+        cin >> people[i].name;
+        string date;
+        cin >> date;
+        people[i].day = stoi(date.substr(0, 2));
+        people[i].month = stoi(date.substr(3, 2));
+        people[i].year = stoi(date.substr(6, 4));
+        if (!isValidDate(people[i].day, people[i].month, people[i].year)) {
+            cout << "Ngay sinh khong hop le cho " << people[i].name << endl;
+            return 1;
+        }
+    }
+
+    int youngest = 0, oldest = 0;
+    for (int i = 1; i < N; ++i) {
+        if (make_tuple(people[i].year, people[i].month, people[i].day) >
+            make_tuple(people[youngest].year, people[youngest].month, people[youngest].day)) {
+            youngest = i;
+        }
+        if (make_tuple(people[i].year, people[i].month, people[i].day) <
+            make_tuple(people[oldest].year, people[oldest].month, people[oldest].day)) {
+            oldest = i;
+        }
+    }
+
+    cout << people[youngest].name << endl;
+    cout << people[oldest].name << endl;
+    return 0;
+}

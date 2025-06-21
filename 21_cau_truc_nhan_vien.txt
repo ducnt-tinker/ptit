@@ -1,0 +1,90 @@
+#include <iostream>
+#include <iomanip>
+#include <string>
+#include <regex>
+using namespace std;
+
+struct NhanVien {
+    string name;
+    string gender;
+    string dob;
+    string address;
+    string tax;
+    string contract;
+};
+
+bool isValidName(const string& name) {
+    return name.size() <= 40;
+}
+
+bool isValidGender(const string& gender) {
+    return gender == "Nam" || gender == "Nu";
+}
+
+bool isLeapYear(int year) {
+    return (year % 4 == 0 && year % 100 != 0) || (year % 400 == 0);
+}
+
+bool isValidDate(const string& date) {
+    regex re("^\\d{2}/\\d{2}/\\d{4}$");
+    if (!regex_match(date, re)) return false;
+    int day = stoi(date.substr(0, 2));
+    int month = stoi(date.substr(3, 2));
+    int year = stoi(date.substr(6, 4));
+    if (month < 1 || month > 12) return false;
+    if (day < 1) return false;
+    int daysInMonth[] = {0,31,28,31,30,31,30,31,31,30,31,30,31};
+    if (month == 2 && isLeapYear(year)) {
+        if (day > 29) return false;
+    } else {
+        if (day > daysInMonth[month]) return false;
+    }
+    return true;
+}
+
+bool isValidAddress(const string& address) {
+    return address.size() <= 100;
+}
+
+bool isValidTax(const string& tax) {
+    regex re("^\\d{10}$");
+    return regex_match(tax, re);
+}
+
+int main() {
+    NhanVien nv;
+    getline(cin, nv.name);
+    getline(cin, nv.gender);
+    getline(cin, nv.dob);
+    getline(cin, nv.address);
+    getline(cin, nv.tax);
+    getline(cin, nv.contract);
+
+    if (!isValidName(nv.name)) {
+        cout << "Ho ten khong hop le!" << endl;
+        return 1;
+    }
+    if (!isValidGender(nv.gender)) {
+        cout << "Gioi tinh khong hop le!" << endl;
+        return 1;
+    }
+    if (!isValidDate(nv.dob)) {
+        cout << "Ngay sinh khong hop le!" << endl;
+        return 1;
+    }
+    if (!isValidAddress(nv.address)) {
+        cout << "Dia chi khong hop le!" << endl;
+        return 1;
+    }
+    if (!isValidTax(nv.tax)) {
+        cout << "Ma so thue khong hop le!" << endl;
+        return 1;
+    }
+    if (!isValidDate(nv.contract)) {
+        cout << "Ngay ky hop dong khong hop le!" << endl;
+        return 1;
+    }
+
+    cout << "00001 " << nv.name << " " << nv.gender << " " << nv.dob << " " << nv.address << " " << nv.tax << " " << nv.contract << endl;
+    return 0;
+}

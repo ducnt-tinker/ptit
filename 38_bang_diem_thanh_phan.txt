@@ -1,0 +1,60 @@
+#include <iostream>
+#include <iomanip>
+#include <vector>
+#include <algorithm>
+using namespace std;
+
+struct SinhVien {
+    string ma, ten, lop;
+    float d1, d2, d3;
+};
+
+bool isValidMaSV(const string& ma) {
+    return ma.length() <= 15 && ma.find(' ') == string::npos;
+}
+
+bool isValidTen(const string& ten) {
+    return ten.length() <= 50;
+}
+
+bool isValidLop(const string& lop) {
+    return lop.length() <= 15 && lop.find(' ') == string::npos;
+}
+
+bool isValidDiem(float d) {
+    return d >= 0.0f && d <= 10.0f;
+}
+
+int main() {
+    int n;
+    cin >> n;
+    cin.ignore();
+    vector<SinhVien> ds;
+    for (int i = 0; i < n; ++i) {
+        SinhVien sv;
+        getline(cin, sv.ma);
+        getline(cin, sv.ten);
+        getline(cin, sv.lop);
+        cin >> sv.d1 >> sv.d2 >> sv.d3;
+        cin.ignore();
+        if (
+            isValidMaSV(sv.ma) &&
+            isValidTen(sv.ten) &&
+            isValidLop(sv.lop) &&
+            isValidDiem(sv.d1) &&
+            isValidDiem(sv.d2) &&
+            isValidDiem(sv.d3)
+        ) {
+            ds.push_back(sv);
+        }
+        // Nếu không hợp lệ thì bỏ qua sinh viên này
+    }
+    sort(ds.begin(), ds.end(), [](const SinhVien &a, const SinhVien &b) {
+        return a.ma < b.ma;
+    });
+    for (int i = 0; i < ds.size(); ++i) {
+        cout << i + 1 << " " << ds[i].ma << " " << ds[i].ten << " " << ds[i].lop << " ";
+        cout << fixed << setprecision(1) << ds[i].d1 << " " << ds[i].d2 << " " << ds[i].d3 << endl;
+    }
+    return 0;
+}

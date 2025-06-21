@@ -1,0 +1,38 @@
+#include <iostream>
+#include <vector>
+using namespace std;
+
+int main() {
+    int T;
+    cin >> T;
+    while (T--) {
+        int N, M;
+        cin >> N >> M;
+        vector<vector<int>> A(N, vector<int>(M));
+        vector<int> row(N, 0), col(M, 0);
+        for (int i = 0; i < N; ++i) {
+            for (int j = 0; j < M; ++j) {
+                cin >> A[i][j];
+                if (A[i][j] == 1) {
+                    row[i] = 1;
+                    col[j] = 1;
+                }
+            }
+        }
+        for (int i = 0; i < N; ++i) {
+            for (int j = 0; j < M; ++j) {
+                if (row[i] == 1 || col[j] == 1) {
+                    A[i][j] = 1;
+                }
+            }
+        }
+        for (int i = 0; i < N; ++i) {
+            for (int j = 0; j < M; ++j) {
+                cout << A[i][j];
+                if (j < M - 1) cout << " ";
+            }
+            cout << endl;
+        }
+    }
+    return 0;
+}

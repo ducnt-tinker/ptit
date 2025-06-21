@@ -1,0 +1,62 @@
+#include <iostream>
+#include <vector>
+#include <iomanip>
+#include <sstream>
+#include <algorithm>
+using namespace std;
+
+struct GiangVien {
+    string ma, ten, bomon;
+};
+
+string vietTatBoMon(const string& s) {
+    stringstream ss(s);
+    string word, res = "";
+    while (ss >> word) {
+        res += toupper(word[0]);
+    }
+    return res;
+}
+
+string toLower(const string& s) {
+    string res = s;
+    for (char& c : res) c = tolower(c);
+    return res;
+}
+
+int main() {
+    int n;
+    cin >> n;
+    cin.ignore();
+    vector<GiangVien> ds;
+    int stt = 1;
+    for (int i = 0; i < n; ++i) {
+        string ten, bomon;
+        getline(cin, ten);
+        getline(cin, bomon);
+        if (ten.length() > 50 || bomon.length() > 30) continue;
+        GiangVien gv;
+        stringstream ma;
+        ma << "GV" << setfill('0') << setw(2) << stt++;
+        gv.ma = ma.str();
+        gv.ten = ten;
+        gv.bomon = bomon;
+        ds.push_back(gv);
+    }
+    int q;
+    cin >> q;
+    cin.ignore();
+    for (int k = 0; k < q; ++k) {
+        string tuKhoa;
+        getline(cin, tuKhoa);
+        string tuKhoaLower = toLower(tuKhoa);
+        cout << "DANH SACH GIANG VIEN THEO TU KHOA " << tuKhoa << ":\n";
+        for (const auto& gv : ds) {
+            string tenLower = toLower(gv.ten);
+            if (tenLower.find(tuKhoaLower) != string::npos) {
+                cout << gv.ma << " " << gv.ten << " " << vietTatBoMon(gv.bomon) << "\n";
+            }
+        }
+    }
+    return 0;
+}

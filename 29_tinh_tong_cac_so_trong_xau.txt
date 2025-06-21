@@ -1,0 +1,30 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    int T;
+    cin >> T;
+    cin.ignore(); // Ignore the newline after T
+    while (T--) {
+        string s;
+        getline(cin, s);
+        long long sum = 0, num = 0;
+        bool in_number = false;
+        for (char c : s) {
+            if (isdigit(c)) {
+                num = num * 10 + (c - '0');
+                in_number = true;
+            } else {
+                if (in_number) {
+                    sum += num;
+                    num = 0;
+                    in_number = false;
+                }
+            }
+        }
+        if (in_number) sum += num; // Add the last number if string ends with a digit
+        cout << sum << endl;
+    }
+    return 0;
+}

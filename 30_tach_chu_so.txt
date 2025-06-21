@@ -1,0 +1,29 @@
+#include <iostream>
+#include <string>
+#include <vector>
+#include <algorithm>
+using namespace std;
+
+int main() {
+    int T;
+    cin >> T;
+    cin.ignore();
+    while (T--) {
+        string S;
+        getline(cin, S);
+        vector<char> letters;
+        int digit_sum = 0;
+        for (char c : S) {
+            if (isalpha(c)) {
+                letters.push_back(c);
+            } else if (isdigit(c)) {
+                digit_sum += c - '0';
+            }
+        }
+        sort(letters.begin(), letters.end());
+        for (char c : letters) cout << c;
+        if (digit_sum > 0) cout << digit_sum;
+        cout << endl;
+    }
+    return 0;
+}

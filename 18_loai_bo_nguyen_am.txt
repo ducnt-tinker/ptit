@@ -1,0 +1,16 @@
+#include <iostream>
+#include <string>
+#include <cctype>
+using namespace std;
+
+int main() {
+    string S;
+    cin >> S;
+    string vowels = "AEIOUYaeiouy";
+    for (char c : S) {
+        if (vowels.find(c) == string::npos) {
+            cout << '.' << (char)tolower(c);
+        }
+    }
+    return 0;
+}

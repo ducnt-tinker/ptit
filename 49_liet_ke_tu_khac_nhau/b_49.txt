@@ -1,0 +1,27 @@
+#include <iostream>
+#include <fstream>
+#include <set>
+#include <sstream>
+#include <algorithm>
+
+using namespace std;
+
+int main() {
+    ifstream fin("VANBAN.in");
+    set<string> words;
+    string line;
+    while (getline(fin, line)) {
+        transform(line.begin(), line.end(), line.begin(), ::tolower);
+        stringstream ss(line);
+        string word;
+        while (ss >> word) {
+            words.insert(word);
+        }
+    }
+    fin.close();
+
+    for (const string& word : words) {
+        cout << word << endl;
+    }
+    return 0;
+}

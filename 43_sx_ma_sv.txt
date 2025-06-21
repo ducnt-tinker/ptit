@@ -1,0 +1,30 @@
+#include <iostream>
+#include <vector>
+#include <algorithm>
+#include <set>
+using namespace std;
+
+struct SinhVien {
+    string ma, ten, lop, email;
+};
+
+int main() {
+    vector<SinhVien> ds;
+    set<string> maSet;
+    string ma, ten, lop, email;
+    while (getline(cin, ma)) {
+        getline(cin, ten);
+        getline(cin, lop);
+        getline(cin, email);
+        if (maSet.count(ma)) continue;
+        maSet.insert(ma);
+        ds.push_back({ma, ten, lop, email});
+    }
+    sort(ds.begin(), ds.end(), [](const SinhVien& a, const SinhVien& b) {
+        return a.ma < b.ma;
+    });
+    for (const auto& sv : ds) {
+        cout << sv.ma << " " << sv.ten << " " << sv.lop << " " << sv.email << endl;
+    }
+    return 0;
+}

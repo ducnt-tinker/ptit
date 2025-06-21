@@ -1,0 +1,15 @@
+#include <iostream>
+using namespace std;
+
+int main() {
+    int N;
+    cin >> N;
+    long long S = 0;
+    long long tich = 1;
+    for (int i = 1; i <= N; ++i) {
+        tich *= i;
+        S += tich;
+    }
+    cout << S << endl;
+    return 0;
+}

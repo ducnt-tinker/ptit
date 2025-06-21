@@ -1,0 +1,54 @@
+#include <iostream>
+#include <vector>
+#include <algorithm>
+using namespace std;
+
+struct Company {
+    string code;
+    string name;
+    int student_count;
+};
+
+bool isValidCode(const string& code) {
+    if (code.length() > 10) return false;
+    for (char c : code) if (c == ' ') return false;
+    return true;
+}
+
+bool isValidName(const string& name) {
+    return name.length() <= 150;
+}
+
+bool isValidStudentCount(int count) {
+    return count >= 0 && count <= 1000;
+}
+
+bool cmp(const Company &a, const Company &b) {
+    if (a.student_count != b.student_count)
+        return a.student_count > b.student_count;
+    return a.code < b.code;
+}
+
+int main() {
+    int n;
+    cin >> n;
+    cin.ignore();
+    vector<Company> companies;
+    for (int i = 0; i < n; ++i) {
+        Company c;
+        getline(cin, c.code);
+        getline(cin, c.name);
+        cin >> c.student_count;
+        cin.ignore();
+        if (isValidCode(c.code) && isValidName(c.name) && isValidStudentCount(c.student_count)) {
+            companies.push_back(c);
+        } else {
+            cout << "Invalid data at entry " << i+1 << endl;
+        }
+    }
+    sort(companies.begin(), companies.end(), cmp);
+    for (const auto &c : companies) {
+        cout << c.code << " " << c.name << " " << c.student_count << endl;
+    }
+    return 0;
+}

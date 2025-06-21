@@ -1,0 +1,36 @@
+#include <iostream>
+using namespace std;
+
+int main() {
+    int T;
+    cin >> T;
+    while (T--) {
+        int N;
+        cin >> N;
+        int a[105][105];
+        for (int i = 0; i < N; ++i)
+            for (int j = 0; j < N; ++j)
+                cin >> a[i][j];
+
+        // Top row
+        for (int j = 0; j < N; ++j)
+            cout << a[0][j] << " ";
+        cout << endl;
+
+        // Middle rows (left and right columns)
+        for (int i = 1; i < N - 1; ++i) {
+            cout << a[i][0] << " ";
+            for (int j = 1; j < N - 1; ++j)
+                cout << "  "; // spaces for non-boundary elements
+            cout << a[i][N - 1] << endl;
+        }
+
+        // Bottom row (if N > 1)
+        if (N > 1) {
+            for (int j = 0; j < N; ++j)
+                cout << a[N - 1][j] << " ";
+            cout << endl;
+        }
+    }
+    return 0;
+}

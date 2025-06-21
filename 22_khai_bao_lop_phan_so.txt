@@ -1,0 +1,35 @@
+#include <iostream>
+using namespace std;
+
+class PhanSo {
+private:
+    long long tu, mau;
+public:
+    void nhap() {
+        cin >> tu >> mau;
+    }
+    long long gcd(long long a, long long b) {
+        while (b != 0) {
+            long long t = a % b;
+            a = b;
+            b = t;
+        }
+        return a;
+    }
+    void rutgon() {
+        long long ucln = gcd(tu, mau);
+        tu /= ucln;
+        mau /= ucln;
+    }
+    void xuat() {
+        cout << tu << "/" << mau << endl;
+    }
+};
+
+int main() {
+    PhanSo p;
+    p.nhap();
+    p.rutgon();
+    p.xuat();
+    return 0;
+}

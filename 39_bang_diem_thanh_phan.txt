@@ -1,0 +1,37 @@
+#include <iostream>
+#include <iomanip>
+#include <vector>
+#include <algorithm>
+using namespace std;
+
+struct SinhVien {
+    string ma, ten, lop;
+    float d1, d2, d3;
+};
+
+int main() {
+    int n;
+    cin >> n;
+    cin.ignore();
+    vector<SinhVien> ds;
+    for (int i = 0; i < n; ++i) {
+        SinhVien sv;
+        getline(cin, sv.ma);
+        getline(cin, sv.ten);
+        getline(cin, sv.lop);
+        string s1, s2, s3;
+        getline(cin, s1); getline(cin, s2); getline(cin, s3);
+        sv.d1 = stof(s1);
+        sv.d2 = stof(s2);
+        sv.d3 = stof(s3);
+        ds.push_back(sv);
+    }
+    sort(ds.begin(), ds.end(), [](const SinhVien& a, const SinhVien& b) {
+        return a.ten < b.ten;
+    });
+    for (int i = 0; i < ds.size(); ++i) {
+        cout << i+1 << " " << ds[i].ma << " " << ds[i].ten << " " << ds[i].lop << " ";
+        cout << fixed << setprecision(1) << ds[i].d1 << " " << ds[i].d2 << " " << ds[i].d3 << endl;
+    }
+    return 0;
+}

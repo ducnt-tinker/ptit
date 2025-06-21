@@ -1,0 +1,83 @@
+#include <iostream>
+#include <vector>
+#include <set>
+#include <map>
+using namespace std;
+
+struct SinhVien {
+    string ma, ten, lop, email;
+};
+
+bool isValidMa(const string& ma) {
+    return ma.length() <= 15 && ma.find(' ') == string::npos;
+}
+
+bool isValidTen(const string& ten) {
+    return ten.length() <= 100;
+}
+
+bool isValidLop(const string& lop) {
+    return lop.length() <= 15 && lop.find(' ') == string::npos;
+}
+
+bool isValidEmail(const string& email) {
+    return email.length() <= 50 && email.find(' ') == string::npos;
+}
+
+// Hàm kiểm tra sinh viên thuộc ngành nào
+bool thuocNganh(const SinhVien& sv, const string& nganh) {
+    string ma = sv.ma;
+    string lop = sv.lop;
+    if (nganh == "Ke toan") {
+        return ma.find("DCKT") != string::npos;
+    } else if (nganh == "Cong nghe thong tin") {
+        return ma.find("DCCN") != string::npos && (lop.empty() || lop[0] != 'E');
+    } else if (nganh == "An toan thong tin") {
+        return ma.find("DCAT") != string::npos && (lop.empty() || lop[0] != 'E');
+    } else if (nganh == "Vien thong") {
+        return ma.find("DCVT") != string::npos;
+    } else if (nganh == "Dien tu") {
+        return ma.find("DCDT") != string::npos;
+    }
+    return false;
+}
+
+int main() {
+    int n;
+    cin >> n;
+    cin.ignore();
+    vector<SinhVien> ds;
+    set<string> maSet;
+    for (int i = 0; i < n; ++i) {
+        SinhVien sv;
+        getline(cin, sv.ma);
+        getline(cin, sv.ten);
+        getline(cin, sv.lop);
+        getline(cin, sv.email);
+        if (!isValidMa(sv.ma) || !isValidTen(sv.ten) || !isValidLop(sv.lop) || !isValidEmail(sv.email)) continue;
+        if (maSet.count(sv.ma)) continue;
+        maSet.insert(sv.ma);
+        ds.push_back(sv);
+    }
+    int q;
+    cin >> q;
+    cin.ignore();
+    map<string, string> nganhMap = {
+        {"Ke toan", "KE TOAN"},
+        {"Cong nghe thong tin", "CONG NGHE THONG TIN"},
+        {"An toan thong tin", "AN TOAN THONG TIN"},
+        {"Vien thong", "VIEN THONG"},
+        {"Dien tu", "DIEN TU"}
+    };
+    for (int i = 0; i < q; ++i) {
+        string nganh;
+        getline(cin, nganh);
+        cout << "DANH SACH SINH VIEN NGANH " << nganhMap[nganh] << ":\n";
+        for (const auto& sv : ds) {
+            if (thuocNganh(sv, nganh)) {
+                cout << sv.ma << " " << sv.ten << " " << sv.lop << " " << sv.email << "\n";
+            }
+        }
+    }
+    return 0;
+}

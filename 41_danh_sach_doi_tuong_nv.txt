@@ -1,0 +1,57 @@
+#include <iostream>
+#include <iomanip>
+#include <sstream>
+using namespace std;
+
+struct NhanVien {
+    string ma;         
+    string ten;        
+    string gioitinh;   
+    string ngaysinh;   
+    string diachi;     
+    string masothue;   
+    string ngaykyhd;   
+};
+
+void chuanHoaNgaySinh(string &ngay) {
+    stringstream ss(ngay);
+    string d, m, y;
+    getline(ss, d, '/');
+    getline(ss, m, '/');
+    getline(ss, y);
+    if (d.size() == 1) d = "0" + d;
+    if (m.size() == 1) m = "0" + m;
+    ngay = d + "/" + m + "/" + y;
+}
+
+void nhap(NhanVien &nv) {
+    getline(cin, nv.ten);
+    getline(cin, nv.gioitinh);
+    getline(cin, nv.ngaysinh);
+    getline(cin, nv.diachi);
+    getline(cin, nv.masothue);
+    getline(cin, nv.ngaykyhd);
+    chuanHoaNgaySinh(nv.ngaysinh);
+    chuanHoaNgaySinh(nv.ngaykyhd);
+}
+
+void in(const NhanVien &nv) {
+    cout << nv.ma << " " << nv.ten << " " << nv.gioitinh << " " << nv.ngaysinh << " " << nv.diachi << " " << nv.masothue << " " << nv.ngaykyhd << endl;
+}
+
+int main() {
+    int n;
+    cin >> n;
+    cin.ignore();
+    NhanVien ds[50];
+    for (int i = 0; i < n; ++i) {
+        nhap(ds[i]);
+    }
+    for (int i = 0; i < n; ++i) {
+        stringstream ss;
+        ss << setfill('0') << setw(5) << (i+1);
+        ds[i].ma = ss.str();
+        in(ds[i]);
+    }
+    return 0;
+}

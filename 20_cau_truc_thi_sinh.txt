@@ -1,0 +1,66 @@
+#include <iostream>
+#include <iomanip>
+#include <string>
+#include <regex>
+using namespace std;
+
+struct ThiSinh {
+    string hoTen;
+    string ngaySinh;
+    float diem1;
+    float diem2;
+    float diem3;
+    float tongDiem;
+};
+
+bool isValidDate(const string& date) {
+    regex date_regex(R"((0[1-9]|[12][0-9]|3[01])/(0[1-9]|1[0-2])/([1-9][0-9]{3}))");
+    return regex_match(date, date_regex);
+}
+
+int main() {
+    ThiSinh ts;
+    // Validate hoTen
+    do {
+        getline(cin, ts.hoTen);
+        if (ts.hoTen.length() > 50) {
+            cout << "Ho ten khong duoc qua 50 ky tu. Nhap lai: ";
+        }
+    } while (ts.hoTen.length() > 50);
+
+    // Validate ngaySinh
+    do {
+        getline(cin, ts.ngaySinh);
+        if (!isValidDate(ts.ngaySinh)) {
+            cout << "Ngay sinh khong dung dinh dang dd/mm/yyyy. Nhap lai: ";
+        }
+    } while (!isValidDate(ts.ngaySinh));
+
+    // Validate diem1
+    do {
+        cin >> ts.diem1;
+        if (ts.diem1 < 0 || ts.diem1 > 10) {
+            cout << "Diem mon 1 phai trong khoang 0-10. Nhap lai: ";
+        }
+    } while (ts.diem1 < 0 || ts.diem1 > 10);
+
+    // Validate diem2
+    do {
+        cin >> ts.diem2;
+        if (ts.diem2 < 0 || ts.diem2 > 10) {
+            cout << "Diem mon 2 phai trong khoang 0-10. Nhap lai: ";
+        }
+    } while (ts.diem2 < 0 || ts.diem2 > 10);
+
+    // Validate diem3
+    do {
+        cin >> ts.diem3;
+        if (ts.diem3 < 0 || ts.diem3 > 10) {
+            cout << "Diem mon 3 phai trong khoang 0-10. Nhap lai: ";
+        }
+    } while (ts.diem3 < 0 || ts.diem3 > 10);
+
+    ts.tongDiem = ts.diem1 + ts.diem2 + ts.diem3;
+    cout << ts.hoTen << " " << ts.ngaySinh << " " << fixed << setprecision(1) << ts.tongDiem;
+    return 0;
+}

@@ -1,0 +1,25 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    int T;
+    cin >> T;
+    while (T--) {
+        string N;
+        cin >> N;
+        string res = "-1";
+        for (int i = 0; i < N.size(); ++i) {
+            for (int j = i + 1; j < N.size(); ++j) {
+                if (i == 0 && N[j] == '0') continue; // No leading zero
+                string temp = N;
+                swap(temp[i], temp[j]);
+                if (temp < N && temp > res) {
+                    res = temp;
+                }
+            }
+        }
+        cout << res << endl;
+    }
+    return 0;
+}

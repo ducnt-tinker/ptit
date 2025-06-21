@@ -1,0 +1,74 @@
+#include <iostream>
+#include <iomanip>
+#include <sstream>
+#include <regex>
+#include <algorithm>
+using namespace std;
+
+struct SinhVien {
+    string ma, ten, lop, ngaysinh;
+    float gpa;
+};
+
+void chuanHoaNgaySinh(string &ngay) {
+    stringstream ss(ngay);
+    string d, m, y;
+    getline(ss, d, '/');
+    getline(ss, m, '/');
+    getline(ss, y);
+    if (d.size() == 1) d = "0" + d;
+    if (m.size() == 1) m = "0" + m;
+    ngay = d + "/" + m + "/" + y;
+}
+
+string chuanHoaTen(string ten) {
+    stringstream ss(ten);
+    string word, res = "";
+    while (ss >> word) {
+        for (char &c : word) c = tolower(c);
+        if (!word.empty()) word[0] = toupper(word[0]);
+        res += word + " ";
+    }
+    if (!res.empty() && res.back() == ' ') res.pop_back();
+    return res;
+}
+
+void nhap(SinhVien &sv, int stt) {
+    getline(cin, sv.ten);
+    sv.ten = chuanHoaTen(sv.ten);
+    getline(cin, sv.lop);
+    getline(cin, sv.ngaysinh);
+    string gpaStr;
+    getline(cin, gpaStr);
+    sv.gpa = stof(gpaStr);
+    // Tạo mã SV
+    sv.ma = "B20DCCN";
+    if (stt < 10) sv.ma += "00";
+    else if (stt < 100) sv.ma += "0";
+    sv.ma += to_string(stt);
+    // Chuẩn hóa ngày sinh
+    chuanHoaNgaySinh(sv.ngaysinh);
+}
+
+void in(const SinhVien &sv) {
+    cout << sv.ma << " " << sv.ten << " " << sv.lop << " " << sv.ngaysinh << " ";
+    cout << fixed << setprecision(2) << sv.gpa << endl;
+}
+
+int main() {
+    int n;
+    cin >> n;
+    cin.ignore();
+    SinhVien ds[50];
+    for (int i = 0; i < n; ++i) {
+        nhap(ds[i], i + 1);
+    }
+    // Sort by GPA descending
+    sort(ds, ds + n, [](const SinhVien &a, const SinhVien &b) {
+        return a.gpa > b.gpa;
+    });
+    for (int i = 0; i < n; ++i) {
+        in(ds[i]);
+    }
+    return 0;
+}

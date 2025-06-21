@@ -1,0 +1,39 @@
+#include <iostream>
+#include <vector>
+#include <cmath>
+using namespace std;
+
+// Hàm kiểm tra số nguyên tố
+bool isPrime(int n) {
+    if (n < 2) return false;
+    for (int i = 2; i <= sqrt(n); ++i)
+        if (n % i == 0) return false;
+    return true;
+}
+
+int main() {
+    int T;
+    cin >> T;
+    vector<int> test(T);
+    int maxN = 0;
+    for (int i = 0; i < T; ++i) {
+        cin >> test[i];
+        if (test[i] > maxN) maxN = test[i];
+    }
+
+    // Tìm tất cả số p^2 <= maxN với p là số nguyên tố
+    vector<int> result;
+    for (int p = 2; p * p <= maxN; ++p) {
+        if (isPrime(p)) result.push_back(p * p);
+    }
+
+    // Xuất kết quả cho từng test
+    for (int i = 0; i < T; ++i) {
+        for (int x : result) {
+            if (x > test[i]) break;
+            cout << x << " ";
+        }
+        cout << endl;
+    }
+    return 0;
+}

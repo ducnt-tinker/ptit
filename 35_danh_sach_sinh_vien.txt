@@ -1,0 +1,121 @@
+#include <iostream>
+#include <iomanip>
+#include <sstream>
+#include <regex>
+using namespace std;
+
+struct SinhVien {
+    string ma, ten, lop, ngaysinh;
+    float gpa;
+};
+
+void chuanHoaNgaySinh(string &ngay) {
+    stringstream ss(ngay);
+    string d, m, y;
+    getline(ss, d, '/');
+    getline(ss, m, '/');
+    getline(ss, y);
+    if (d.size() == 1) d = "0" + d;
+    if (m.size() == 1) m = "0" + m;
+    ngay = d + "/" + m + "/" + y;
+}
+
+bool isLeapYear(int year) {
+    return (year % 4 == 0 && year % 100 != 0) || (year % 400 == 0);
+}
+
+bool isValidDate(const string& date) {
+    regex re("^\\d{1,2}/\\d{1,2}/\\d{4}$");
+    if (!regex_match(date, re)) return false;
+    int firstSlash = date.find('/');
+    int lastSlash = date.find_last_of('/');
+    int day = stoi(date.substr(0, firstSlash));
+    int month = stoi(date.substr(firstSlash + 1, lastSlash - firstSlash - 1));
+    int year = stoi(date.substr(lastSlash + 1));
+    if (month < 1 || month > 12) return false;
+    if (day < 1) return false;
+    int daysInMonth[] = {0,31,28,31,30,31,30,31,31,30,31,30,31};
+    if (month == 2 && isLeapYear(year)) {
+        if (day > 29) return false;
+    } else {
+        if (day > daysInMonth[month]) return false;
+    }
+    return true;
+}
+
+bool isValidName(const string& name) {
+    if (name.length() > 30) return false;
+    regex re("^[A-Za-z ]+$");
+    return regex_match(name, re);
+}
+
+bool isValidClass(const string& lop) {
+    // Accepts formats like D20CQCN01-B
+    regex re("^D\\d{2}[A-Z]{2,4}\\d{2}-[A-Z]$");
+    return regex_match(lop, re);
+}
+
+bool isValidGPA(float gpa) {
+    return gpa >= 0.0 && gpa <= 4.0;
+}
+
+bool isValidGPAFormat(const string& gpaStr) {
+    regex re("^([0-3](\\.\\d{1,2})?|4(\\.0{1,2})?)$");
+    return regex_match(gpaStr, re);
+}
+
+string chuanHoaTen(string ten) {
+    stringstream ss(ten);
+    string word, res = "";
+    while (ss >> word) {
+        for (char &c : word) c = tolower(c);
+        if (!word.empty()) word[0] = toupper(word[0]);
+        res += word + " ";
+    }
+    if (!res.empty() && res.back() == ' ') res.pop_back();
+    return res;
+}
+
+void nhap(SinhVien &sv, int stt) {
+    do {
+        getline(cin, sv.ten);
+        sv.ten = chuanHoaTen(sv.ten);
+    } while (!isValidName(sv.ten));
+    do {
+        getline(cin, sv.lop);
+    } while (!isValidClass(sv.lop));
+    do {
+        getline(cin, sv.ngaysinh);
+    } while (!isValidDate(sv.ngaysinh));
+    string gpaStr;
+    do {
+        getline(cin, gpaStr);
+    } while (!isValidGPAFormat(gpaStr));
+    sv.gpa = stof(gpaStr);
+    // Tạo mã SV
+    sv.ma = "B20DCCN";
+    if (stt < 10) sv.ma += "00";
+    else if (stt < 100) sv.ma += "0";
+    sv.ma += to_string(stt);
+    // Chuẩn hóa ngày sinh
+    chuanHoaNgaySinh(sv.ngaysinh);
+}
+
+void in(const SinhVien &sv) {
+    cout << sv.ma << " " << sv.ten << " " << sv.lop << " " << sv.ngaysinh << " ";
+    cout << fixed << setprecision(2) << sv.gpa << endl;
+}
+
+int main() {
+    int n;
+    cin >> n;
+    cin.ignore();
+    SinhVien ds[50];
+    for (int i = 0; i < n; ++i) {
+        nhap(ds[i], i + 1);
+    }
+    for (int i = 0; i < n; ++i) {
+        in(ds[i]);
+    }
+    return 0;
+}
