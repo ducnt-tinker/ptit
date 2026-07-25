@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Đăng ký tài khoản</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: Arial, sans-serif;
+        background: #f0f4f8;
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        min-height: 100vh;
+        padding: 20px;
+      }
+
+      .container {
+        max-width: 900px;
+        width: 100%;
+        background: white;
+        padding: 25px 30px;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      }
+
+      /* Thông tin sinh viên */
+      .student-info {
+        background: #e8f0fe;
+        padding: 12px 20px;
+        border-radius: 8px;
+        margin-bottom: 15px;
+        border-left: 5px solid #1a3a5c;
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: #1a2a4a;
+      }
+
+      h2 {
+        color: #1a3a5c;
+        margin: 18px 0 15px 0;
+        border-bottom: 2px solid #e6edf4;
+        padding-bottom: 8px;
+        font-size: 1.3rem;
+      }
+
+      /* Form - Grid 2 cột */
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px 25px;
+      }
+
+      .form-group {
+        margin-bottom: 10px;
+      }
+      .form-group.full-width {
+        grid-column: 1 / -1;
+      }
+
+      label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 4px;
+        font-size: 0.9rem;
+        color: #1a2a4a;
+      }
+      label .required {
+        color: #d32f2f;
+      }
+
+      input {
+        width: 100%;
+        padding: 8px 10px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        font-size: 0.95rem;
+        background: white;
+        transition:
+          border-color 0.3s,
+          box-shadow 0.3s;
+      }
+      input:focus {
+        border-color: #0077b6;
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(0, 119, 182, 0.15);
+      }
+      input:hover {
+        border-color: #023e8a;
+      }
+
+      .error {
+        color: #d32f2f;
+        font-size: 0.8rem;
+        margin-top: 3px;
+        min-height: 16px;
+      }
+
+      .success-msg {
+        color: #2e7d32;
+        font-size: 0.95rem;
+        margin: 10px 0 0 0;
+        font-weight: 600;
+        padding: 8px 14px;
+        background: #e8f5e9;
+        border-radius: 6px;
+        display: none;
+      }
+      .success-msg.show {
+        display: block;
+      }
+
+      .btn-submit {
+        padding: 10px 30px;
+        background: #0077b6;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition:
+          background 0.3s,
+          transform 0.2s;
+        margin-top: 4px;
+      }
+      .btn-submit:hover {
+        background: #023e8a;
+        transform: translateY(-1px);
+      }
+
+      .btn-delete {
+        background: #c62828;
+        color: white;
+        border: none;
+        padding: 4px 12px;
+        border-radius: 4px;
+        font-size: 0.8rem;
+        cursor: pointer;
+        transition: background 0.3s;
+      }
+      .btn-delete:hover {
+        background: #b71c1c;
+      }
+
+      hr {
+        margin: 25px 0 18px 0;
+        border: none;
+        border-top: 2px solid #e6edf4;
+      }
+
+      /* Bảng */
+      .table-wrapper {
+        overflow-x: auto;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+        font-size: 0.9rem;
+      }
+      th {
+        background: #1a3a5c;
+        color: white;
+        padding: 8px 10px;
+        text-align: left;
+      }
+      td {
+        padding: 8px 10px;
+        border-bottom: 1px solid #e0e5e9;
+      }
+      tr:nth-child(even) {
+        background: #f7f9fc;
+      }
+      tr:hover {
+        background: #e8eff6;
+      }
+
+      .text-center {
+        text-align: center;
+      }
+
+      .empty-msg {
+        text-align: center;
+        color: #888;
+        padding: 20px 0;
+        font-style: italic;
+      }
+
+      /* Responsive */
+      @media (max-width: 650px) {
+        .container {
+          padding: 15px;
+        }
+        .form-row {
+          grid-template-columns: 1fr;
+          gap: 0;
+        }
+        .student-info {
+          font-size: 0.9rem;
+          text-align: center;
+        }
+        .btn-submit {
+          width: 100%;
+        }
+        table {
+          font-size: 0.75rem;
+        }
+        th,
+        td {
+          padding: 5px 6px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <!-- THÔNG TIN SINH VIÊN -->
+      <div class="student-info">
+        Mã SV: K24DTCN588 - Họ tên: Nguyễn Trung Đức
+      </div>
+
+      <h2>Đăng ký tài khoản</h2>
+
+      <!-- FORM ĐĂNG KÝ -->
+      <form id="registerForm" novalidate>
+        <div class="form-row">
+          <div class="form-group full-width">
+            <label>Họ tên <span class="required">*</span></label>
+            <input type="text" id="fullName" placeholder="Nhập họ và tên" />
+            <div class="error" id="fullNameError"></div>
+          </div>
+
+          <div class="form-group">
+            <label
+              >Ngày sinh <span class="required">*</span>
+              <span style="font-weight: normal; color: #888; font-size: 0.8rem"
+                >(dd/mm/yyyy)</span
+              ></label
+            >
+            <input
+              type="text"
+              id="dateOfBirth"
+              placeholder="VD: 25/07/2004"
+              maxlength="10"
+            />
+            <div class="error" id="dateOfBirthError"></div>
+          </div>
+
+          <div class="form-group">
+            <label>Email <span class="required">*</span></label>
+            <input type="text" id="email" placeholder="VD: example@gmail.com" />
+            <div class="error" id="emailError"></div>
+          </div>
+
+          <div class="form-group">
+            <label
+              >Mật khẩu <span class="required">*</span>
+              <span style="font-weight: normal; color: #888; font-size: 0.8rem"
+                >(tối thiểu 6 ký tự, gồm chữ và số)</span
+              ></label
+            >
+            <input type="password" id="password" placeholder="Nhập mật khẩu" />
+            <div class="error" id="passwordError"></div>
+          </div>
+
+          <div class="form-group">
+            <label>Xác nhận mật khẩu <span class="required">*</span></label>
+            <input
+              type="password"
+              id="confirmPassword"
+              placeholder="Nhập lại mật khẩu"
+            />
+            <div class="error" id="confirmPasswordError"></div>
+          </div>
+        </div>
+
+        <button type="button" class="btn-submit" onclick="registerAccount()">
+          Đăng ký
+        </button>
+        <div id="message" class="success-msg"></div>
+      </form>
+
+      <hr />
+
+      <!-- DANH SÁCH TÀI KHOẢN -->
+      <h2>Danh sách tài khoản đã đăng ký</h2>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>STT</th>
+              <th>Họ tên</th>
+              <th>Ngày sinh</th>
+              <th>Email</th>
+              <th>Xóa</th>
+            </tr>
+          </thead>
+          <tbody id="accountTableBody"></tbody>
+        </table>
+        <div id="emptyMessage" class="empty-msg">Chưa có tài khoản nào.</div>
+      </div>
+    </div>
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script>
+      const STORAGE_KEY = "accounts";
+
+      // ----- Lấy danh sách tài khoản -----
+      function getAccounts() {
+        const data = localStorage.getItem(STORAGE_KEY);
+        return data ? JSON.parse(data) : [];
+      }
+
+      // ----- Lưu danh sách tài khoản -----
+      function saveAccounts(accounts) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(accounts));
+      }
+
+      // ----- Reset thông báo lỗi -----
+      function clearErrors() {
+        document
+          .querySelectorAll(".error")
+          .forEach((el) => (el.innerText = ""));
+      }
+
+      // ----- Kiểm tra ngày sinh dd/mm/yyyy -----
+      function isValidDate(dateStr) {
+        const regex = /^(0[1-9]|[12][0-9]|3[01])\/(0[1-9]|1[0-2])\/\d{4}$/;
+        if (!regex.test(dateStr)) return false;
+
+        const parts = dateStr.split("/");
+        const day = parseInt(parts[0], 10);
+        const month = parseInt(parts[1], 10);
+        const year = parseInt(parts[2], 10);
+
+        const date = new Date(year, month - 1, day);
+        return (
+          date.getFullYear() === year &&
+          date.getMonth() === month - 1 &&
+          date.getDate() === day
+        );
+      }
+
+      // ----- Kiểm tra email hợp lệ -----
+      function isValidEmail(email) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      }
+
+      // ----- Kiểm tra mật khẩu -----
+      function isValidPassword(password) {
+        return (
+          password.length >= 6 &&
+          /[A-Za-z]/.test(password) &&
+          /\d/.test(password)
+        );
+      }
+
+      // ----- Kiểm tra email trùng -----
+      function isEmailExists(email) {
+        return getAccounts().some(
+          (acc) => acc.email.toLowerCase() === email.toLowerCase(),
+        );
+      }
+
+      // ----- Hiển thị danh sách tài khoản -----
+      function renderAccounts() {
+        const accounts = getAccounts();
+        const tbody = document.getElementById("accountTableBody");
+        const emptyMsg = document.getElementById("emptyMessage");
+
+        if (accounts.length === 0) {
+          tbody.innerHTML = "";
+          emptyMsg.style.display = "block";
+          return;
+        }
+        emptyMsg.style.display = "none";
+
+        tbody.innerHTML = "";
+        accounts.forEach((acc, index) => {
+          tbody.innerHTML += `
+                <tr>
+                    <td>${index + 1}</td>
+                    <td><strong>${acc.fullName}</strong></td>
+                    <td>${acc.dateOfBirth}</td>
+                    <td>${acc.email}</td>
+                    <td class="text-center"><button class="btn-delete" onclick="deleteAccount(${index})">Xóa</button></td>
+                </tr>
+            `;
+        });
+      }
+
+      // ----- Xóa tài khoản -----
+      function deleteAccount(index) {
+        if (confirm("Xóa tài khoản này?")) {
+          const accounts = getAccounts();
+          accounts.splice(index, 1);
+          saveAccounts(accounts);
+          renderAccounts();
+        }
+      }
+
+      // ----- Đăng ký tài khoản -----
+      function registerAccount() {
+        clearErrors();
+        const msgEl = document.getElementById("message");
+        msgEl.classList.remove("show");
+        msgEl.innerText = "";
+
+        const fullName = document.getElementById("fullName").value.trim();
+        const dateOfBirth = document.getElementById("dateOfBirth").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const password = document.getElementById("password").value;
+        const confirmPassword =
+          document.getElementById("confirmPassword").value;
+
+        let isValid = true;
+
+        // ----- Không để trống -----
+        if (!fullName) {
+          document.getElementById("fullNameError").innerText =
+            "Họ tên không được để trống.";
+          isValid = false;
+        }
+        if (!dateOfBirth) {
+          document.getElementById("dateOfBirthError").innerText =
+            "Ngày sinh không được để trống.";
+          isValid = false;
+        }
+        if (!email) {
+          document.getElementById("emailError").innerText =
+            "Email không được để trống.";
+          isValid = false;
+        }
+        if (!password) {
+          document.getElementById("passwordError").innerText =
+            "Mật khẩu không được để trống.";
+          isValid = false;
+        }
+        if (!confirmPassword) {
+          document.getElementById("confirmPasswordError").innerText =
+            "Xác nhận mật khẩu không được để trống.";
+          isValid = false;
+        }
+
+        if (!isValid) return;
+
+        // ----- Kiểm tra định dạng -----
+        if (!isValidDate(dateOfBirth)) {
+          document.getElementById("dateOfBirthError").innerText =
+            "Ngày sinh phải có định dạng dd/mm/yyyy hợp lệ.";
+          isValid = false;
+        }
+
+        if (!isValidEmail(email)) {
+          document.getElementById("emailError").innerText =
+            "Email không hợp lệ (phải có ký tự @).";
+          isValid = false;
+        }
+
+        if (!isValidPassword(password)) {
+          document.getElementById("passwordError").innerText =
+            "Mật khẩu tối thiểu 6 ký tự, gồm cả chữ cái và số.";
+          isValid = false;
+        }
+
+        if (password !== confirmPassword) {
+          document.getElementById("confirmPasswordError").innerText =
+            "Xác nhận mật khẩu không khớp.";
+          isValid = false;
+        }
+
+        if (isEmailExists(email)) {
+          document.getElementById("emailError").innerText =
+            "Email này đã được đăng ký.";
+          isValid = false;
+        }
+
+        if (!isValid) return;
+
+        // ----- Lưu vào localStorage -----
+        const accounts = getAccounts();
+        accounts.push({ fullName, dateOfBirth, email, password });
+        saveAccounts(accounts);
+        renderAccounts();
+
+        msgEl.innerText = "Đăng ký tài khoản thành công!";
+        msgEl.classList.add("show");
+
+        // Xóa form
+        document.getElementById("fullName").value = "";
+        document.getElementById("dateOfBirth").value = "";
+        document.getElementById("email").value = "";
+        document.getElementById("password").value = "";
+        document.getElementById("confirmPassword").value = "";
+      }
+
+      // ----- Khi load trang -----
+      window.onload = function () {
+        renderAccounts();
+      };
+    </script>
+  </body>
+</html>

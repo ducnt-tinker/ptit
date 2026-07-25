@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quản lý sản phẩm</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: Arial, sans-serif;
+        background: #f0f4f8;
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        min-height: 100vh;
+        padding: 20px;
+      }
+
+      .container {
+        max-width: 1000px;
+        width: 100%;
+        background: white;
+        padding: 25px 30px;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      }
+
+      .student-info {
+        background: #e8f0fe;
+        padding: 12px 20px;
+        border-radius: 8px;
+        margin-bottom: 15px;
+        border-left: 5px solid #1a3a5c;
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: #1a2a4a;
+      }
+
+      h2 {
+        color: #1a3a5c;
+        margin: 18px 0 15px 0;
+        border-bottom: 2px solid #e6edf4;
+        padding-bottom: 8px;
+        font-size: 1.3rem;
+      }
+
+      /* Form - Grid 2 cột */
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px 25px;
+      }
+
+      .form-group {
+        margin-bottom: 10px;
+      }
+      .form-group.full-width {
+        grid-column: 1 / -1;
+      }
+
+      label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 4px;
+        font-size: 0.9rem;
+        color: #1a2a4a;
+      }
+      label .required {
+        color: #d32f2f;
+      }
+
+      input,
+      select {
+        width: 100%;
+        padding: 8px 10px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        font-size: 0.95rem;
+        background: white;
+        transition:
+          border-color 0.3s,
+          box-shadow 0.3s;
+      }
+      input:focus,
+      select:focus {
+        border-color: #0077b6;
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(0, 119, 182, 0.15);
+      }
+      input:hover,
+      select:hover {
+        border-color: #023e8a;
+      }
+
+      .error {
+        color: #d32f2f;
+        font-size: 0.8rem;
+        margin-top: 3px;
+        min-height: 16px;
+      }
+
+      .char-count {
+        font-size: 0.75rem;
+        color: #888;
+        text-align: right;
+      }
+
+      .success-msg {
+        color: #2e7d32;
+        font-size: 0.95rem;
+        margin: 10px 0 0 0;
+        font-weight: 600;
+        padding: 8px 14px;
+        background: #e8f5e9;
+        border-radius: 6px;
+        display: none;
+      }
+      .success-msg.show {
+        display: block;
+      }
+
+      .btn-submit {
+        padding: 10px 30px;
+        background: #0077b6;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition:
+          background 0.3s,
+          transform 0.2s;
+        margin-top: 4px;
+      }
+      .btn-submit:hover {
+        background: #023e8a;
+        transform: translateY(-1px);
+      }
+
+      .btn-delete {
+        background: #c62828;
+        color: white;
+        border: none;
+        padding: 4px 12px;
+        border-radius: 4px;
+        font-size: 0.8rem;
+        cursor: pointer;
+        transition: background 0.3s;
+      }
+      .btn-delete:hover {
+        background: #b71c1c;
+      }
+
+      hr {
+        margin: 25px 0 18px 0;
+        border: none;
+        border-top: 2px solid #e6edf4;
+      }
+
+      /* Bảng */
+      .table-wrapper {
+        overflow-x: auto;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+        font-size: 0.9rem;
+      }
+      th {
+        background: #1a3a5c;
+        color: white;
+        padding: 8px 10px;
+        text-align: left;
+      }
+      td {
+        padding: 8px 10px;
+        border-bottom: 1px solid #e0e5e9;
+      }
+      tr:nth-child(even) {
+        background: #f7f9fc;
+      }
+      tr:hover {
+        background: #e8eff6;
+      }
+
+      .text-center {
+        text-align: center;
+      }
+      .text-right {
+        text-align: right;
+      }
+
+      .empty-msg {
+        text-align: center;
+        color: #888;
+        padding: 20px 0;
+        font-style: italic;
+      }
+
+      /* Responsive */
+      @media (max-width: 650px) {
+        .container {
+          padding: 15px;
+        }
+        .form-row {
+          grid-template-columns: 1fr;
+          gap: 0;
+        }
+        .student-info {
+          font-size: 0.9rem;
+          text-align: center;
+        }
+        .btn-submit {
+          width: 100%;
+        }
+        table {
+          font-size: 0.75rem;
+        }
+        th,
+        td {
+          padding: 5px 6px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <!-- THÔNG TIN SINH VIÊN -->
+      <div class="student-info">
+        Mã SV: K24DTCN588 - Họ tên: Nguyễn Trung Đức
+      </div>
+
+      <h2>Nhập thông tin sản phẩm</h2>
+
+      <!-- FORM NHẬP SẢN PHẨM -->
+      <form id="productForm" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label
+              >Mã sản phẩm <span class="required">*</span>
+              <span style="font-weight: normal; color: #888; font-size: 0.8rem"
+                >(8 chữ số)</span
+              ></label
+            >
+            <input
+              type="text"
+              id="productCode"
+              placeholder="VD: 12345678"
+              maxlength="8"
+            />
+            <div class="error" id="codeError"></div>
+          </div>
+
+          <div class="form-group">
+            <label>Chủng loại <span class="required">*</span></label>
+            <select id="category">
+              <option value="">-- Chọn chủng loại --</option>
+              <option value="Điện tử">Điện tử</option>
+              <option value="Thực phẩm">Thực phẩm</option>
+              <option value="Quần áo">Quần áo</option>
+              <option value="Gia dụng">Gia dụng</option>
+              <option value="Mỹ phẩm">Mỹ phẩm</option>
+              <option value="Khác">Khác</option>
+            </select>
+            <div class="error" id="categoryError"></div>
+          </div>
+
+          <div class="form-group full-width">
+            <label
+              >Tên sản phẩm <span class="required">*</span>
+              <span style="font-weight: normal; color: #888; font-size: 0.8rem"
+                >(tối đa 300 ký tự)</span
+              ></label
+            >
+            <input
+              type="text"
+              id="productName"
+              placeholder="Nhập tên sản phẩm"
+              maxlength="300"
+            />
+            <div class="error" id="nameError"></div>
+            <div class="char-count" id="charCount">0 / 300</div>
+          </div>
+
+          <div class="form-group">
+            <label>Số lượng <span class="required">*</span></label>
+            <input
+              type="number"
+              id="quantity"
+              placeholder="VD: 10"
+              min="1"
+              step="1"
+            />
+            <div class="error" id="quantityError"></div>
+          </div>
+
+          <div class="form-group">
+            <label>Đơn giá <span class="required">*</span></label>
+            <input
+              type="number"
+              id="unitPrice"
+              placeholder="VD: 50000"
+              min="1"
+              step="1"
+            />
+            <div class="error" id="priceError"></div>
+          </div>
+        </div>
+
+        <button type="button" class="btn-submit" onclick="addProduct()">
+          Thêm sản phẩm
+        </button>
+        <div id="message" class="success-msg"></div>
+      </form>
+
+      <hr />
+
+      <!-- DANH SÁCH SẢN PHẨM -->
+      <h2>Danh sách sản phẩm</h2>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>STT</th>
+              <th>Mã SP</th>
+              <th>Tên sản phẩm</th>
+              <th>Số lượng</th>
+              <th>Đơn giá</th>
+              <th>Chủng loại</th>
+              <th>Xóa</th>
+            </tr>
+          </thead>
+          <tbody id="productTableBody"></tbody>
+        </table>
+        <div id="emptyMessage" class="empty-msg">Chưa có sản phẩm nào.</div>
+      </div>
+    </div>
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script>
+      const STORAGE_KEY = "products";
+
+      // ----- Lấy danh sách sản phẩm -----
+      function getProducts() {
+        const data = localStorage.getItem(STORAGE_KEY);
+        return data ? JSON.parse(data) : [];
+      }
+
+      // ----- Lưu danh sách sản phẩm -----
+      function saveProducts(products) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(products));
+      }
+
+      // ----- Kiểm tra mã trùng -----
+      function isCodeExists(code) {
+        return getProducts().some((p) => p.code === code);
+      }
+
+      // ----- Kiểm tra mã sản phẩm: 8 chữ số -----
+      function isValidProductCode(code) {
+        return /^\d{8}$/.test(code);
+      }
+
+      // ----- Kiểm tra số nguyên dương -----
+      function isPositiveInteger(value) {
+        const num = Number(value);
+        return Number.isInteger(num) && num > 0;
+      }
+
+      // ----- Đếm ký tự tên sản phẩm -----
+      document
+        .getElementById("productName")
+        .addEventListener("input", function () {
+          document.getElementById("charCount").textContent =
+            this.value.length + " / 300";
+        });
+
+      // ----- Hiển thị danh sách sản phẩm -----
+      function renderProducts() {
+        const products = getProducts();
+        const tbody = document.getElementById("productTableBody");
+        const emptyMsg = document.getElementById("emptyMessage");
+
+        if (products.length === 0) {
+          tbody.innerHTML = "";
+          emptyMsg.style.display = "block";
+          return;
+        }
+        emptyMsg.style.display = "none";
+
+        tbody.innerHTML = "";
+        products.forEach((p, index) => {
+          tbody.innerHTML += `
+                <tr>
+                    <td>${index + 1}</td>
+                    <td><strong>${p.code}</strong></td>
+                    <td>${p.name}</td>
+                    <td class="text-center">${p.quantity}</td>
+                    <td class="text-right">${p.unitPrice.toLocaleString("vi-VN")}</td>
+                    <td>${p.category}</td>
+                    <td class="text-center"><button class="btn-delete" onclick="deleteProduct(${index})">Xóa</button></td>
+                </tr>
+            `;
+        });
+      }
+
+      // ----- Xóa sản phẩm -----
+      function deleteProduct(index) {
+        if (confirm("Xóa sản phẩm này?")) {
+          const products = getProducts();
+          products.splice(index, 1);
+          saveProducts(products);
+          renderProducts();
+        }
+      }
+
+      // ----- Thêm sản phẩm -----
+      function addProduct() {
+        document.querySelectorAll(".error").forEach((e) => (e.innerText = ""));
+        const msgEl = document.getElementById("message");
+        msgEl.classList.remove("show");
+        msgEl.innerText = "";
+
+        const code = document.getElementById("productCode").value.trim();
+        const name = document.getElementById("productName").value.trim();
+        const quantity = document.getElementById("quantity").value.trim();
+        const unitPrice = document.getElementById("unitPrice").value.trim();
+        const category = document.getElementById("category").value;
+
+        let isValid = true;
+
+        // ----- Không để trống -----
+        if (!code) {
+          document.getElementById("codeError").innerText =
+            "Mã sản phẩm không được để trống.";
+          isValid = false;
+        }
+        if (!name) {
+          document.getElementById("nameError").innerText =
+            "Tên sản phẩm không được để trống.";
+          isValid = false;
+        }
+        if (!quantity) {
+          document.getElementById("quantityError").innerText =
+            "Số lượng không được để trống.";
+          isValid = false;
+        }
+        if (!unitPrice) {
+          document.getElementById("priceError").innerText =
+            "Đơn giá không được để trống.";
+          isValid = false;
+        }
+        if (!category) {
+          document.getElementById("categoryError").innerText =
+            "Chọn chủng loại sản phẩm.";
+          isValid = false;
+        }
+
+        if (!isValid) return;
+
+        // ----- Kiểm tra định dạng -----
+        if (!isValidProductCode(code)) {
+          document.getElementById("codeError").innerText =
+            "Mã sản phẩm phải là số và có đúng 8 ký tự.";
+          isValid = false;
+        }
+
+        if (isCodeExists(code)) {
+          document.getElementById("codeError").innerText =
+            "Mã sản phẩm đã tồn tại, không được trùng lặp.";
+          isValid = false;
+        }
+
+        if (name.length > 300) {
+          document.getElementById("nameError").innerText =
+            "Tên sản phẩm tối đa 300 ký tự.";
+          isValid = false;
+        }
+
+        if (!isPositiveInteger(quantity)) {
+          document.getElementById("quantityError").innerText =
+            "Số lượng phải là số nguyên lớn hơn 0.";
+          isValid = false;
+        }
+
+        if (!isPositiveInteger(unitPrice)) {
+          document.getElementById("priceError").innerText =
+            "Đơn giá phải là số nguyên lớn hơn 0.";
+          isValid = false;
+        }
+
+        if (!isValid) return;
+
+        // ----- Lưu vào localStorage -----
+        const products = getProducts();
+        products.push({
+          code,
+          name,
+          quantity: parseInt(quantity, 10),
+          unitPrice: parseInt(unitPrice, 10),
+          category,
+        });
+        saveProducts(products);
+        renderProducts();
+
+        msgEl.innerText = "Thêm sản phẩm thành công!";
+        msgEl.classList.add("show");
+
+        // Xóa form
+        document.getElementById("productCode").value = "";
+        document.getElementById("productName").value = "";
+        document.getElementById("quantity").value = "";
+        document.getElementById("unitPrice").value = "";
+        document.getElementById("category").value = "";
+        document.getElementById("charCount").textContent = "0 / 300";
+      }
+
+      // ----- Khi load trang -----
+      window.onload = function () {
+        renderProducts();
+      };
+    </script>
+  </body>
+</html>

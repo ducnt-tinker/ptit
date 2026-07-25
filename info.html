@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Giới thiệu cá nhân</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: Arial, Helvetica, sans-serif;
+        background: #f4f4f4;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+      }
+
+      .profile-card {
+        background: #ffffff;
+        max-width: 520px;
+        width: 100%;
+        padding: 40px 35px 30px;
+        border-radius: 12px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        transition:
+          transform 0.3s,
+          box-shadow 0.3s;
+      }
+
+      .profile-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 28px rgba(0, 0, 0, 0.12);
+      }
+
+      /* Avatar */
+      .avatar-wrapper {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        border: 3px solid #0077b6;
+        overflow: hidden;
+        margin-bottom: 20px;
+        flex-shrink: 0;
+        transition: border-color 0.3s;
+      }
+
+      .avatar-wrapper:hover {
+        border-color: #023e8a;
+      }
+
+      .avatar-wrapper img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      /* Tên & mã SV */
+      .profile-header {
+        color: #1a3a5c;
+        font-size: 1.05rem;
+        font-weight: 700;
+        margin-bottom: 18px;
+        line-height: 1.5;
+      }
+
+      /* Lời giới thiệu */
+      .bio {
+        color: #555;
+        font-size: 0.95rem;
+        font-style: italic;
+        line-height: 1.7;
+        margin-bottom: 22px;
+      }
+
+      /* Sở thích */
+      .hobbies-box {
+        background: #f0f2f5;
+        border-radius: 8px;
+        padding: 16px 22px;
+        width: 100%;
+        text-align: left;
+        margin-bottom: 22px;
+      }
+
+      .hobbies-box h3 {
+        color: #1a2a4a;
+        font-size: 0.95rem;
+        margin-bottom: 10px;
+      }
+
+      .hobbies-box ul {
+        list-style: disc;
+        padding-left: 22px;
+      }
+
+      .hobbies-box li {
+        color: #333;
+        font-size: 0.92rem;
+        line-height: 1.8;
+      }
+
+      /* Mạng xã hội */
+      .social-links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 4px;
+        margin-bottom: 18px;
+      }
+
+      .social-links a {
+        color: #0077b6;
+        text-decoration: none;
+        font-size: 0.95rem;
+        font-weight: 600;
+        padding: 4px 6px;
+        border-radius: 4px;
+        transition:
+          color 0.3s,
+          background 0.3s;
+      }
+
+      .social-links a:hover {
+        color: #023e8a;
+        background: #e8f0fe;
+      }
+
+      .social-links .separator {
+        color: #aaa;
+        font-weight: 400;
+        user-select: none;
+      }
+
+      /* Responsive */
+      @media (max-width: 480px) {
+        .profile-card {
+          padding: 30px 20px 24px;
+        }
+
+        .profile-header {
+          font-size: 0.9rem;
+        }
+
+        .bio {
+          font-size: 0.88rem;
+        }
+
+        .avatar-wrapper {
+          width: 100px;
+          height: 100px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="profile-card" id="profileCard">
+      <!-- Ảnh đại diện -->
+      <div class="avatar-wrapper">
+        <img id="avatar" src="" alt="Ảnh đại diện" />
+      </div>
+
+      <!-- Tên & mã sinh viên -->
+      <h1 class="profile-header" id="profileHeader">
+        K24DTCN588 - Nguyễn Trung Đức - D24TXCN15-K
+      </h1>
+
+      <!-- Lời giới thiệu -->
+      <p class="bio" id="bioText">
+        Xin chào! Tôi là một sinh viên đang học tại Học viện Công nghệ Bưu chính
+        Viễn thông. Tôi đam mê công nghệ và luôn tìm kiếm cơ hội để học hỏi và
+        phát triển kỹ năng chuyên môn.
+      </p>
+
+      <!-- Sở thích -->
+      <div class="hobbies-box">
+        <h3>Sở thích:</h3>
+        <ul id="hobbiesList">
+          <li>Đọc sách</li>
+          <li>Chơi cầu lông</li>
+          <li>Khám phá công nghệ mới</li>
+        </ul>
+      </div>
+
+      <!-- Liên kết mạng xã hội -->
+      <div class="social-links" id="socialLinks">
+        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer"
+          >Facebook</a
+        >
+        <span class="separator">|</span>
+        <a href="https://github.com" target="_blank" rel="noopener noreferrer"
+          >GitHub</a
+        >
+        <span class="separator">|</span>
+        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer"
+          >LinkedIn</a
+        >
+      </div>
+    </div>
+
+    <script>
+      // ----- Tạo ảnh đại diện SVG (avatar mặc định) -----
+      function setAvatar() {
+        const svg = `
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+                <rect width="200" height="200" fill="#e8f0fe"/>
+                <circle cx="100" cy="78" r="38" fill="#ffd5b4"/>
+                <ellipse cx="100" cy="175" rx="55" ry="45" fill="#0077b6"/>
+                <rect x="62" y="68" width="76" height="22" rx="11" fill="#333"/>
+                <rect x="68" y="72" width="64" height="14" rx="7" fill="#1a1a2e"/>
+                <circle cx="82" cy="78" r="5" fill="#fff" opacity="0.3"/>
+                <circle cx="118" cy="78" r="5" fill="#fff" opacity="0.3"/>
+                <path d="M88 95 Q100 102 112 95" stroke="#c68642" stroke-width="2" fill="none"/>
+            </svg>
+        `;
+        document.getElementById("avatar").src =
+          "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+      }
+
+      // ----- Xử lý sự kiện: click liên kết mạng xã hội -----
+      function setupSocialLinks() {
+        const links = document.querySelectorAll("#socialLinks a");
+        links.forEach(function (link) {
+          link.addEventListener("click", function (e) {
+            const platform = this.textContent;
+            console.log("Đang mở liên kết: " + platform);
+          });
+        });
+      }
+
+      // ----- Khởi tạo khi load trang -----
+      window.onload = function () {
+        setAvatar();
+        setupSocialLinks();
+      };
+    </script>
+  </body>
+</html>
